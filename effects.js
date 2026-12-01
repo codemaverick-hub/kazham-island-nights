@@ -9,6 +9,7 @@
 window.DEFAULT_FX = {
   match: /nanaa-/i,
   aspect: 1672 / 941,
+  focusX: .2,   // crop focus when the screen is narrower than the art (phones): 0 = left edge, .5 = centre
   fx: {
     emit: [
       { t: "flame", x: .971, y: .452, s: .9, a: .9 },   // torch post, right (front)

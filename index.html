@@ -180,7 +180,7 @@
 <audio id="audio"></audio>
 <script src="tracks.js?v=f1ea1b98"></script>
 <script src="clips.js?v=95c94e5b"></script>
-<script src="effects.js?v=7fb40e05"></script>
+<script src="effects.js?v=19733c51"></script>
 <script src="skins.js?v=4abfbec7"></script>
 <script>
 (() => {
@@ -256,7 +256,7 @@
   function setMedia(file) {
     vids.forEach(v => { v.pause(); v.removeAttribute("src"); v.load(); }); queue = [];
     document.body.classList.remove("vid");
-    bg.src = URL.createObjectURL(file); media = bg;
+    bg.style.objectPosition = ""; bg.src = URL.createObjectURL(file); media = bg;
     document.body.classList.add("hasbg"); mediaKey = "kz-fx:" + file.name; load();
   }
 
@@ -272,7 +272,8 @@
     const sw = stage.clientWidth || 1, sh = stage.clientHeight || 1, lw = sw * 1.08, lh = sh * 1.08;
     const a = (media && (media.videoWidth / media.videoHeight || media.naturalWidth / media.naturalHeight)) || D.aspect;
     const k = Math.max(lw / a, lh), iw = k * a, ih = k;            // drawn art size
-    const ox = -.04 * sw + (lw - iw) / 2, oy = -.04 * sh + (lh - ih) / 2;
+    const fxX = (media && media.tagName === "IMG" && D.focusX != null) ? D.focusX : .5;
+    const ox = -.04 * sw + (lw - iw) * fxX, oy = -.04 * sh + (lh - ih) / 2;
     const X = x => (ox + x * iw) / sw, Y = y => (oy + y * ih) / sh;
     return {
       fx: { emit: D.fx.emit.map(p => ({ ...p, x: X(p.x), y: Y(p.y) })),
@@ -658,6 +659,7 @@
   // Alt skin (skins.js) with no clips: show its still, with the breathing zoom.
   else if (window.SKIN_STILL) {
     bg.onload = () => { if (usingDefault) load(); };
+    const FD = window.DEFAULT_FX; bg.style.objectPosition = (FD && FD.focusX != null && FD.match.test(SKIN_STILL)) ? (FD.focusX * 100) + "% 50%" : "";
     bg.src = SKIN_STILL; media = bg;
     document.body.classList.add("hasbg", "breathe"); mediaKey = "kz-fx:" + nameOf(SKIN_STILL); load();
   }
